@@ -1,0 +1,70 @@
+﻿@page "/login"
+
+@using LoginNexusBlazorWasm.Services
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow p-4">
+
+                <h2 class="text-center mb-4">
+                    Login Acadêmico
+                </h2>
+
+                <div class="mb-3">
+                    <label>Email</label>
+
+                    <input class="form-control"
+                           @bind="email" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Senha</label>
+
+                    <input type="password"
+                           class="form-control"
+                           @bind="password" />
+                </div>
+
+                <button class="btn btn-primary w-100"
+                        @onclick="HandleLogin">
+                    Entrar
+                </button>
+
+                @if (!string.IsNullOrEmpty(message))
+                {
+                    <div class="alert alert-info mt-3">
+                        @message
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+
+    private string email = "";
+    private string password = "";
+    private string message = "";
+
+    private void HandleLogin()
+    {
+        bool success = AuthService.Login(email, password);
+
+        if (success)
+        {
+            message = $"Bem-vindo(a), {AuthService.CurrentUser?.Name}!";
+
+            Navigation.NavigateTo("/dashboard");
+        }
+        else
+        {
+            message = "Email ou senha inválidos.";
+        }
+    }
+}

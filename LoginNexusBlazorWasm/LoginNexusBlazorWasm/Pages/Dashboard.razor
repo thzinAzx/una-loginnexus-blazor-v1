@@ -1,0 +1,20 @@
+﻿@page "/dashboard"
+
+@using LoginNexusBlazorWasm.Services
+@inject AuthService AuthService
+
+<h3>Dashboard</h3>
+
+@if (AuthService.IsAuthenticated)
+{
+    <div class="alert alert-success">
+        Bem-vindo, @AuthService.CurrentUser?.Name
+        (@AuthService.CurrentUser?.Role)
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">
+        Usuário não autenticado.
+    </div>
+}
